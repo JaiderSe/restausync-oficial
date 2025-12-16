@@ -42,107 +42,426 @@ Sistema completo de gestión para restaurantes con control de asistencia, invent
 - **Helmet**: Seguridad de headers HTTP
 - **Morgan**: Logging de requests
 
-## 📦 Instalación
+## 📦 Instalación Detallada
 
 ### Requisitos Previos
-- Node.js (versión 18 o superior)
-- npm o yarn
-- MySQL
-- Android Studio (para desarrollo Android)
-- Xcode (para desarrollo iOS, solo en macOS)
 
-### Instalación Automática (Recomendado)
+Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
 
-1. **Clona el repositorio**
-   ```bash
-   git clone <url-del-repositorio>
-   cd restausync-oficcial
-   ```
+#### 🔧 **Node.js y npm**
+- **Versión requerida**: Node.js 18.0.0 o superior
+- **Descarga**: [nodejs.org](https://nodejs.org/)
+- **Verificación**:
+  ```bash
+  node --version  # Debe mostrar v18.0.0 o superior
+  npm --version   # Debe mostrar 9.0.0 o superior
+  ```
 
-2. **Ejecuta el instalador automático**
-   ```bash
-   # En Windows
-   setup.bat
+#### 🗄️ **MySQL Server**
+- **Versión recomendada**: MySQL 8.0 o superior
+- **Descargas**:
+  - Windows: [MySQL Installer](https://dev.mysql.com/downloads/installer/)
+  - Linux: `sudo apt install mysql-server`
+  - macOS: `brew install mysql`
+- **Verificación**:
+  ```bash
+  mysql --version  # Debe mostrar versión 8.0+
+  ```
 
-   # En Linux/Mac
-   chmod +x setup.sh && ./setup.sh
-   ```
+#### 📱 **Desarrollo Móvil (Opcional)**
+- **Android Studio**: Para desarrollo Android
+- **Xcode**: Para desarrollo iOS (solo macOS)
 
-   Esto instalará dependencias, construirá el proyecto y verificará la configuración.
+### 🚀 Instalación Paso a Paso
 
-### Instalación Manual
+#### Paso 1: Crear Repositorio en GitHub
 
-Si prefieres instalar manualmente:
+1. **Ve a GitHub.com** y crea una cuenta si no tienes una
+2. **Haz clic en "New repository"**
+3. **Configura el repositorio**:
+   - **Nombre**: `restausync-oficial`
+   - **Descripción**: `Sistema completo de gestión para restaurantes con control de asistencia, inventario, pedidos y más.`
+   - **Visibilidad**: Público o privado según prefieras
+   - **NO marques** "Add a README file" ni ".gitignore"
+4. **Haz clic en "Create repository"**
 
-1. **Instala todas las dependencias**
-   ```bash
-   npm run install:all
-   ```
+#### Paso 2: Preparar y Subir el Código
 
-2. **Configura las variables de entorno**
-   ```bash
-   cp .env.example backend/.env
-   # Edita backend/.env con tus configuraciones
-   ```
+```bash
+# Clona el repositorio vacío (reemplaza TU_USUARIO)
+git clone https://github.com/TU_USUARIO/restausync-oficial.git
+cd restausync-oficial
 
-3. **Construye el proyecto**
-   ```bash
-   npm run build
-   ```
+# Copia todos los archivos del proyecto aquí
+# (desde el directorio donde tienes el código actual)
+cp -r /ruta/a/tu/proyecto/* .
 
-### Instalación Manual
+# Agregar archivos al Git
+git add .
 
-Si prefieres instalar manualmente:
+# Hacer commit inicial
+git commit -m "Initial commit: Restausync - Sistema completo de gestión para restaurantes"
 
-1. **Instalar dependencias del frontend**
-   ```bash
-   npm run install:frontend
-   ```
+# Subir al repositorio
+git push -u origin main
+```
 
-2. **Instalar dependencias del backend**
-   ```bash
-   npm run install:backend
-   ```
+#### Paso 3: Verificar en GitHub
+1. Ve a tu repositorio en GitHub
+2. Verifica que todos los archivos se hayan subido correctamente
+3. El README.md debería mostrarse automáticamente
 
-## 🚀 Ejecución
+#### Paso 2: Instalar Dependencias
 
-### Inicio Automático (Recomendado)
+##### Opción A: Instalación Automática (Recomendado)
+```bash
+# En Windows
+setup.bat
 
+# En Linux/Mac
+chmod +x setup.sh
+./setup.sh
+```
+
+##### Opción B: Instalación Manual
+```bash
+# Instalar dependencias del proyecto raíz
+npm install
+
+# Instalar dependencias del backend
+cd backend
+npm install
+cd ..
+
+# Instalar dependencias del frontend
+cd frontend
+npm install
+cd ..
+```
+
+#### Paso 3: Configurar la Base de Datos
+
+##### Crear Base de Datos MySQL
+```sql
+-- Conecta a MySQL como root
+mysql -u root -p
+
+-- Crear base de datos
+CREATE DATABASE restausync CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Crear usuario (opcional, puedes usar root)
+CREATE USER 'restausync_user'@'localhost' IDENTIFIED BY 'tu_password_seguro';
+GRANT ALL PRIVILEGES ON restausync.* TO 'restausync_user'@'localhost';
+FLUSH PRIVILEGES;
+
+-- Salir
+EXIT;
+```
+
+##### Verificar Conexión
+```bash
+# Probar conexión
+mysql -u restausync_user -p -e "SHOW DATABASES;"
+```
+
+#### Paso 4: Configurar Variables de Entorno
+
+##### Copiar Archivo de Ejemplo
+```bash
+# Desde la raíz del proyecto
+cp .env.example backend/.env
+```
+
+##### Editar Variables de Entorno
+Abre `backend/.env` y configura:
+
+```env
+# Base de Datos
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=restausync_user
+DB_PASSWORD=tu_password_seguro
+DB_DATABASE=restausync
+
+# JWT Secret (genera uno seguro)
+JWT_SECRET=tu_jwt_secret_muy_seguro_aqui_min_32_caracteres
+
+# Puerto del Servidor
+PORT=4003
+
+# Entorno
+NODE_ENV=development
+```
+
+**Importante**: Nunca uses contraseñas débiles en producción.
+
+#### Paso 5: Construir el Proyecto
+```bash
+# Construir backend
+cd backend
+npm run build
+cd ..
+
+# Construir frontend
+cd frontend
+npm run build
+cd ..
+```
+
+#### Paso 6: Verificar Instalación
+```bash
+# Verificar que todo esté correcto
+npm run install:all --dry-run
+```
+
+### 🔧 Configuración Avanzada
+
+#### Configuración de Desarrollo
+Para desarrollo local con hot-reload:
+
+```bash
+# Archivo backend/.env para desarrollo
+NODE_ENV=development
+LOG_LEVEL=debug
+CORS_ORIGIN=http://localhost:4200
+```
+
+#### Configuración de Producción
+```bash
+# Archivo backend/.env para producción
+NODE_ENV=production
+LOG_LEVEL=warn
+CORS_ORIGIN=https://tu-dominio.com
+```
+
+#### Configuración de Base de Datos Avanzada
+```env
+# Pool de conexiones
+DB_POOL_SIZE=10
+DB_POOL_MAX_IDLE_TIME=30000
+DB_POOL_MAX_LIFETIME=600000
+
+# SSL (para producción)
+DB_SSL=true
+DB_SSL_CA=path/to/ca.pem
+DB_SSL_CERT=path/to/client-cert.pem
+DB_SSL_KEY=path/to/client-key.pem
+```
+
+### 🐛 Solución de Problemas de Instalación
+
+#### Error: "Node.js version not supported"
+```bash
+# Actualizar Node.js usando nvm
+nvm install 18
+nvm use 18
+```
+
+#### Error: "Cannot connect to MySQL"
+```bash
+# Verificar que MySQL esté corriendo
+# Windows
+net start mysql
+
+# Linux
+sudo systemctl start mysql
+
+# Verificar puerto
+netstat -an | find "3306"
+```
+
+#### Error: "Port already in use"
+```bash
+# Cambiar puerto en backend/.env
+PORT=4004
+
+# O matar proceso usando el puerto
+# Windows
+netstat -ano | findstr :4003
+taskkill /PID <PID> /F
+
+# Linux/Mac
+lsof -ti:4003 | xargs kill -9
+```
+
+#### Error: "npm install fails"
+```bash
+# Limpiar cache de npm
+npm cache clean --force
+
+# Reinstalar node_modules
+rm -rf node_modules package-lock.json
+npm install
+```
+
+#### Error: "Build fails"
+```bash
+# Limpiar builds anteriores
+cd backend && rm -rf dist && cd ..
+cd frontend && rm -rf dist && cd ..
+
+# Reconstruir
+npm run build
+```
+
+## 🚀 Ejecución del Proyecto
+
+### Inicio Rápido (Recomendado)
+
+#### Opción A: Scripts Automáticos
 ```bash
 # En Windows
 start.bat
 
 # En Linux/Mac
+chmod +x start.sh
 ./start.sh
 ```
 
-Esto iniciará tanto el backend como el frontend automáticamente.
+#### Opción B: Inicio Manual Paso a Paso
 
-### Inicio Manual
+##### Paso 1: Iniciar Backend
+```bash
+# Terminal 1 - Backend
+cd backend
+npm run dev
+```
+El backend estará disponible en: `http://localhost:4003`
 
-#### Desarrollo
+##### Paso 2: Iniciar Frontend
+```bash
+# Terminal 2 - Frontend
+cd frontend
+npm start
+```
+El frontend estará disponible en: `http://localhost:4200`
 
-1. **Iniciar el backend**
-   ```bash
-   npm run dev:backend
-   ```
+##### Paso 3: Verificar Funcionamiento
+1. Abre tu navegador en `http://localhost:4200`
+2. La aplicación debería cargar correctamente
+3. Verifica la API en `http://localhost:4003/api-docs`
 
-2. **Iniciar el frontend** (en otra terminal)
-   ```bash
-   npm run dev:frontend
-   ```
+### 🎯 Primer Uso del Sistema
 
-### Producción
+#### Configurar Datos Iniciales
+```bash
+# Ejecutar seeders para datos de prueba
+curl -X POST http://localhost:4003/api/v1/seed/rolesusers
+```
 
-1. **Construir el proyecto**
-   ```bash
-   npm run build
-   ```
+#### Credenciales de Prueba
+- **Admin**: admin@restausync.com / admin123
+- **Mesero**: waiter@restausync.com / waiter123
+- **Usuario**: user@restausync.com / user123
 
-2. **Iniciar en producción**
-   ```bash
-   npm run start
-   ```
+### 🏭 Despliegue en Producción
+
+#### Preparación
+```bash
+# Construir para producción
+npm run build
+
+# Configurar variables de entorno de producción
+cp backend/.env.example backend/.env.production
+# Editar backend/.env.production con valores de producción
+```
+
+#### Inicio en Producción
+```bash
+# Iniciar backend en producción
+cd backend
+npm run start
+
+# El frontend se sirve desde backend/dist/public
+```
+
+#### Usando PM2 (Recomendado para Producción)
+```bash
+# Instalar PM2 globalmente
+npm install -g pm2
+
+# Iniciar con PM2
+cd backend
+pm2 start dist/server.js --name "restausync-backend"
+
+# Ver logs
+pm2 logs restausync-backend
+
+# Reiniciar automáticamente
+pm2 startup
+pm2 save
+```
+
+### 📱 Desarrollo Móvil
+
+#### Configuración Inicial
+```bash
+cd frontend
+
+# Instalar Capacitor CLI si no lo tienes
+npm install -g @capacitor/cli
+
+# Agregar plataformas
+npx cap add android
+npx cap add ios
+```
+
+#### Desarrollo Android
+```bash
+# Sincronizar cambios
+npx cap sync android
+
+# Abrir en Android Studio
+npx cap open android
+
+# Ejecutar en dispositivo/emulador
+npx cap run android
+```
+
+#### Desarrollo iOS (solo macOS)
+```bash
+# Sincronizar cambios
+npx cap sync ios
+
+# Abrir en Xcode
+npx cap open ios
+
+# Ejecutar en simulador
+npx cap run ios
+```
+
+### 🌐 Despliegue Web
+
+#### Configuración del Servidor
+```bash
+# Configurar nginx (ejemplo)
+server {
+    listen 80;
+    server_name tu-dominio.com;
+
+    location / {
+        proxy_pass http://localhost:4003;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location /api {
+        proxy_pass http://localhost:4003/api;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+```
+
+#### Variables de Entorno para Producción
+```env
+NODE_ENV=production
+CORS_ORIGIN=https://tu-dominio.com
+DB_HOST=tu-servidor-db
+DB_USERNAME=usuario_produccion
+DB_PASSWORD=password_seguro
+JWT_SECRET=secret_muy_seguro_para_produccion
+```
 
 ## 📱 Desarrollo Móvil
 
